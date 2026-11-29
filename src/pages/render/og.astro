@@ -1,0 +1,32 @@
+---
+// Source for public/social/radiusfiber-og.png (1200x630). Rendered by scripts/build-rasters.mjs.
+import Base from "../../layouts/Base.astro";
+import ProductShowcase from "../../components/ProductShowcase.astro";
+---
+<Base title="OG render" noindex bare>
+  <div class="og">
+    <div class="copy">
+      <img src="/brand/radiusfiber-logo.svg" alt="RadiusFiber" width="229" height="50" />
+      <p class="eyebrow">OSS/BSS for modern ISPs</p>
+      <p class="h">Run your ISP<br /><span>from one platform.</span></p>
+      <p class="url">radiusfiber.com</p>
+    </div>
+    <div class="vis"><ProductShowcase caption={false} /></div>
+  </div>
+</Base>
+<style>
+  :global(body) { margin: 0; }
+  .og { width: 1200px; height: 630px; overflow: hidden; position: relative; display: grid; grid-template-columns: 500px 1fr; align-items: center;
+    background:
+      linear-gradient(to right, rgb(0 40 112 / 0.05) 1px, transparent 1px) 0 0 / 48px 48px,
+      linear-gradient(to bottom, rgb(0 40 112 / 0.05) 1px, transparent 1px) 0 0 / 48px 48px,
+      linear-gradient(180deg, #ffffff, #f5f8fc); }
+  .og::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px;
+    background: linear-gradient(90deg, #f2a900 0 16.6%, #34a33a 0 33.3%, #7a4b22 0 50%, #1f4fd1 0 66.6%, #9aa2ae 0 83.3%, #e0141e 0); }
+  .copy { padding-left: 64px; display: grid; gap: 22px; }
+  .copy img { width: 229px; height: auto; }
+  .h { font-size: 48px; font-weight: 700; line-height: 1.03; letter-spacing: -0.035em; color: var(--rf-navy); margin: 0; }
+  .h span { color: var(--rf-blue); }
+  .url { font-family: var(--font-mono); font-size: 15px; letter-spacing: 0.06em; color: var(--rf-text-muted); }
+  .vis { width: 860px; margin-right: -140px; margin-top: 40px; }
+</style>

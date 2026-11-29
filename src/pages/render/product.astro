@@ -1,0 +1,16 @@
+---
+// Source for public/product/dashboard-desktop.* and dashboard-mobile.*. Rendered by scripts/build-rasters.mjs.
+import Base from "../../layouts/Base.astro";
+import DesktopWorkspace from "../../components/demo/DesktopWorkspace.astro";
+import PhoneWorkspace from "../../components/demo/PhoneWorkspace.astro";
+---
+<Base title="Product render" noindex bare>
+  <div class="shot" id="desktop"><div class="frame"><DesktopWorkspace /></div></div>
+  <div class="shot" id="mobile"><div class="phone"><PhoneWorkspace /></div></div>
+</Base>
+<style>
+  :global(html), :global(body) { background: transparent !important; }
+  .shot { padding: 40px; display: inline-block; }
+  .frame { width: 1440px; font-size: 16px; border-radius: 18px; overflow: hidden; border: 1px solid rgb(0 40 112 / 0.12); box-shadow: 0 24px 60px -28px rgb(0 24 80 / 0.35); }
+  .phone { width: 390px; font-size: 20px; }
+</style>

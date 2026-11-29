@@ -1,0 +1,71 @@
+---
+import LegalPage from "../components/LegalPage.astro";
+import { SITE } from "../site";
+// Facts below reflect the site as built: no cookies, analytics, web storage or
+// third-party scripts (see scripts/audit-privacy.mjs). Items marked .tbc need owner input.
+---
+<LegalPage
+  title="Privacy Notice"
+  description="How the RadiusFiber marketing website handles information: what is collected, why, and who processes it."
+>
+  <p>
+    This notice explains how information is handled when you visit radiusfiber.com. It covers this
+    marketing website only. The RadiusFiber platform and customer workspaces are covered by
+    <span class="tbc">separate terms and privacy information to be confirmed</span>.
+  </p>
+
+  <h2>Who we are</h2>
+  <p>
+    The website is operated by <span class="tbc">legal entity name, registered address and country to be confirmed</span>.
+    For privacy questions contact <span class="tbc">privacy contact email to be confirmed</span>.
+  </p>
+
+  <h2>What this website does not do</h2>
+  <ul>
+    <li>It does not use analytics or advertising tools.</li>
+    <li>It does not set its own cookies or store information in your browser.</li>
+    <li>It does not load third-party scripts or fonts. All fonts and images are served from radiusfiber.com.</li>
+  </ul>
+
+  <h2>Information processed when you visit</h2>
+  <p>
+    Like most websites, our web server records basic request information for security and to keep
+    the site running: your IP address, the date and time, the page requested, the referring page and
+    your browser's user agent. These logs are kept for <span class="tbc">retention period to be confirmed</span>.
+  </p>
+  <p>
+    The website is delivered through Cloudflare, which provides content delivery and protection
+    against attacks. Cloudflare processes request information to provide this service and may set
+    a strictly necessary security cookie (for example <code>__cf_bm</code>) to distinguish people from
+    automated traffic. <span class="tbc">Confirm which Cloudflare features are enabled for radiusfiber.com</span>.
+  </p>
+
+  <h2>Demo requests</h2>
+  <p>
+    The demo request form does not send information to our servers. When you submit it, your own
+    email app opens a message addressed to {SITE.salesEmail ?? <span class="tbc">demo-request address to be confirmed</span>}, filled in with the details you entered.
+    Nothing is sent until you send that email yourself.
+  </p>
+  <p>
+    If you email us, we receive the information you include, such as your name, work email,
+    company, subscriber range, modules of interest and your message. We use it to reply to you and
+    arrange a demo. We keep it for <span class="tbc">retention period to be confirmed</span>. Our email
+    is hosted by <span class="tbc">email provider to be confirmed</span>.
+  </p>
+
+  <h2>Links to other services</h2>
+  <p>
+    The RadiusFiber application is a separate service with its own privacy information. Links to
+    other websites are governed by their own privacy practices.
+  </p>
+
+  <h2>Your choices and rights</h2>
+  <p>
+    You can ask us what information we hold about you, or ask us to correct or delete it, by
+    contacting <span class="tbc">privacy contact email to be confirmed</span>.
+    <span class="tbc">Applicable data protection law and any additional rights to be confirmed</span>.
+  </p>
+
+  <h2>Changes</h2>
+  <p>We will update this page if the way the website handles information changes.</p>
+</LegalPage>

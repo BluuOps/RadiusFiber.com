@@ -1,0 +1,82 @@
+---
+// The same RadiusFiber workspace at phone width (demonstration data).
+// Follows the app's responsive behaviour: hamburger topbar, stacked KPI cards.
+import Icon from "../Icon.astro";
+import LineChart from "./LineChart.astro";
+import { demoKpis, demoOrg } from "../../data/demo";
+---
+<div class="phone" aria-hidden="true">
+  <div class="screen">
+    <div class="status"><span>9:41</span><span class="island"></span><span class="sig"><i></i><i></i><i></i><b></b></span></div>
+    <header class="top">
+      <span class="ib"><Icon name="menu" size={14} /></span>
+      <div class="who">
+        <p class="k">OSS/BSS Workspace</p>
+        <p class="n">NOC Administrator</p>
+      </div>
+      <span class="ib bell"><Icon name="bell" size={14} /><i></i></span>
+    </header>
+    <div class="content">
+      <p class="h1">NOC Dashboard</p>
+      <span class="badge"><Icon name="tower-control" size={11} />tenant: {demoOrg.slug}</span>
+      <div class="kpis">
+        {demoKpis.map((k) => (
+          <div class="card kpi">
+            <div>
+              <p class="t">{k.title}</p>
+              <p class="v">{k.value}</p>
+              {k.delta ? <p class:list={["d", k.trend]}>▲ {k.delta}</p> : <p class="d neutral">In tenant network</p>}
+            </div>
+            <span class="i"><Icon name={k.icon} size={13} /></span>
+          </div>
+        ))}
+      </div>
+      <div class="card chart">
+        <div class="ch"><p>Active Customers</p><span>7 days</span></div>
+        <LineChart compact id="phone" />
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .phone {
+    width: 100%; aspect-ratio: 9 / 19.2; padding: 0.55em;
+    background: linear-gradient(145deg, #2a3342, #0d131d 60%, #232b38);
+    border-radius: 3.1em;
+    box-shadow: inset 0 0 0 0.12em #4a5566, 0 2.5em 4em -1.8em rgb(0 18 56 / 0.55), 0 0.8em 1.6em -0.8em rgb(0 18 56 / 0.35);
+    font-family: var(--font-sans); color: var(--rf-text); line-height: 1.3; user-select: none;
+  }
+  p { margin: 0; }
+  .screen { position: relative; height: 100%; border-radius: 2.6em; background: #fcfdfe; overflow: hidden; display: flex; flex-direction: column; }
+  .status { display: flex; justify-content: space-between; align-items: center; padding: 0.95em 1.7em 0.35em; font-size: 0.78em; font-weight: 650; }
+  .island { width: 5.6em; height: 1.55em; border-radius: 1em; background: #0d131d; }
+  .sig { display: flex; align-items: flex-end; gap: 0.15em; }
+  .sig i { width: 0.22em; background: var(--rf-text); border-radius: 0.1em; }
+  .sig i:nth-child(1) { height: 0.4em; } .sig i:nth-child(2) { height: 0.6em; } .sig i:nth-child(3) { height: 0.8em; }
+  .sig b { width: 1.5em; height: 0.75em; border: 0.12em solid var(--rf-text); border-radius: 0.25em; margin-left: 0.3em; box-shadow: inset 0 0 0 0.12em #fff; background: var(--rf-text); }
+  .top { display: flex; align-items: center; gap: 0.7em; padding: 0.7em 1em; border-bottom: 1px solid #e5e9f0; background: #fff; }
+  .who { flex: 1; min-width: 0; }
+  .k { font-size: 0.52em; letter-spacing: 0.18em; text-transform: uppercase; color: #7b8799; }
+  .n { font-size: 0.78em; font-weight: 550; }
+  .ib { position: relative; width: 2.1em; height: 2.1em; border: 1px solid #e5e9f0; border-radius: 0.6em; display: grid; place-items: center; color: #475467; flex-shrink: 0; }
+  .ib :global(svg) { width: 1em; height: 1em; }
+  .bell i { position: absolute; top: -0.2em; right: -0.2em; width: 0.55em; height: 0.55em; border-radius: 50%; background: var(--rf-danger); border: 0.12em solid #fff; }
+  .content { padding: 1em; display: grid; gap: 0.65em; align-content: start; }
+  .h1 { font-size: 1.28em; font-weight: 650; letter-spacing: -0.02em; }
+  .badge { justify-self: start; display: inline-flex; align-items: center; gap: 0.35em; font-size: 0.64em; padding: 0.3em 0.7em; border: 1px solid #e5e9f0; border-radius: 99em; color: #475467; background: #fff; }
+  .badge :global(svg) { width: 1.05em; height: 1.05em; }
+  .card { background: #fff; border: 1px solid #e7ebf1; border-radius: 0.9em; }
+  .kpis { display: grid; gap: 0.5em; }
+  .kpi { display: flex; justify-content: space-between; align-items: flex-start; padding: 0.7em 0.85em; }
+  .t { font-size: 0.7em; font-weight: 500; color: #344054; }
+  .v { font-size: 1.35em; font-weight: 650; letter-spacing: -0.03em; }
+  .d { font-size: 0.62em; font-weight: 600; }
+  .d.good { color: var(--rf-success); } .d.bad { color: var(--rf-danger); } .d.neutral { font-weight: 400; color: #8a95a6; }
+  .i { width: 2.1em; height: 2.1em; display: grid; place-items: center; border-radius: 0.55em; background: var(--rf-teal-tint); color: var(--rf-teal); }
+  .i :global(svg) { width: 1.1em; height: 1.1em; }
+  .chart { padding: 0.75em 0.85em 0.6em; font-size: 0.8em; }
+  .ch { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.3em; }
+  .ch p { font-size: 0.95em; font-weight: 600; }
+  .ch span { font-size: 0.78em; color: #7b8799; }
+</style>

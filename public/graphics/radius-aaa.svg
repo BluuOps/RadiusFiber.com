@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 540" width="640" height="540" role="img" aria-labelledby="ra-t ra-d">
+  <title id="ra-t">RADIUS authentication and accounting with RadiusFiber</title>
+  <desc id="ra-d">A subscriber router starts a PPPoE session with the NAS. The NAS sends an Access-Request to RadiusFiber RADIUS, which checks the account, plan, zone and expiry and replies with Access-Accept. Accounting start, interim and stop records flow back to RadiusFiber, where sessions appear live in the workspace next to the customer record and payments.</desc>
+  <style>
+    .h{font:600 15px 'Inter Variable',Inter,'Segoe UI',system-ui,sans-serif;fill:#fff}
+    .m{font:500 13.5px 'Inter Variable',Inter,'Segoe UI',system-ui,sans-serif;fill:#E6EDF7}
+    .c{font:500 10.5px 'JetBrains Mono',Consolas,ui-monospace,monospace;letter-spacing:.08em;fill:#9FB0C8}
+    .cb{font:500 10.5px 'JetBrains Mono',Consolas,ui-monospace,monospace;letter-spacing:.08em;fill:#5AB0FF}
+    .life{stroke:#FFFFFF;stroke-opacity:.16;stroke-dasharray:3 5}
+    .arr{stroke:#C9D6E8;stroke-width:1.5;fill:none}
+    .ret{stroke:#5AB0FF;stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+  </style>
+  <defs>
+    <marker id="ra-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#C9D6E8"/></marker>
+    <marker id="ra-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5AB0FF"/></marker>
+  </defs>
+
+  <!-- Participants -->
+  <g>
+    <rect x="15" y="16" width="170" height="64" rx="12" fill="#FFFFFF" fill-opacity=".05" stroke="#FFFFFF" stroke-opacity=".16"/>
+    <text x="100" y="45" text-anchor="middle" class="h">Subscriber</text>
+    <text x="100" y="64" text-anchor="middle" class="c">ONT / ROUTER</text>
+    <rect x="235" y="16" width="170" height="64" rx="12" fill="#FFFFFF" fill-opacity=".05" stroke="#FFFFFF" stroke-opacity=".16"/>
+    <text x="320" y="45" text-anchor="middle" class="h">NAS</text>
+    <text x="320" y="64" text-anchor="middle" class="c">BNG / PPPOE SERVER</text>
+    <rect x="455" y="16" width="170" height="64" rx="12" fill="#0070D0" fill-opacity=".22" stroke="#5AB0FF" stroke-opacity=".7"/>
+    <text x="540" y="45" text-anchor="middle" class="h">RadiusFiber</text>
+    <text x="540" y="64" text-anchor="middle" class="cb">RADIUS · AAA</text>
+  </g>
+  <path d="M100 80V418M320 80V418M540 80V418" class="life"/>
+
+  <!-- 1 -->
+  <path d="M104 124H314" class="arr" marker-end="url(#ra-a)"/>
+  <text x="210" y="115" text-anchor="middle" class="m">PPPoE session request</text>
+  <!-- 2 -->
+  <path d="M324 170H534" class="arr" marker-end="url(#ra-a)"/>
+  <text x="430" y="161" text-anchor="middle" class="m">Access-Request</text>
+  <text x="430" y="188" text-anchor="middle" class="c">USERNAME · PASSWORD</text>
+  <!-- check -->
+  <rect x="396" y="206" width="228" height="46" rx="10" fill="#0B2A66" stroke="#5AB0FF" stroke-opacity=".45"/>
+  <text x="510" y="226" text-anchor="middle" class="m">Checks account, plan,</text>
+  <text x="510" y="243" text-anchor="middle" class="m">zone and expiry</text>
+  <!-- 3 -->
+  <path d="M536 282H326" class="ret" marker-end="url(#ra-b)"/>
+  <text x="430" y="273" text-anchor="middle" class="m">Access-Accept</text>
+  <text x="430" y="300" text-anchor="middle" class="cb">SERVICE PLAN ATTRIBUTES</text>
+  <!-- 4 -->
+  <path d="M316 326H106" class="ret" marker-end="url(#ra-b)"/>
+  <text x="210" y="317" text-anchor="middle" class="m">Session online</text>
+  <!-- 5 -->
+  <path d="M324 380H534" class="arr" marker-end="url(#ra-a)"/>
+  <text x="430" y="371" text-anchor="middle" class="m">Accounting</text>
+  <text x="430" y="398" text-anchor="middle" class="c">START · INTERIM · STOP</text>
+
+  <!-- Workspace -->
+  <path d="M540 418V446" class="arr" marker-end="url(#ra-a)"/>
+  <rect x="15" y="452" width="610" height="72" rx="14" fill="#FFFFFF"/>
+  <text x="36" y="480" class="c" style="fill:#0070D0">RADIUSFIBER WORKSPACE</text>
+  <text x="36" y="504" style="font:500 14px 'Inter Variable',Inter,'Segoe UI',system-ui,sans-serif;fill:#002870">Live sessions · Customer record · Recharges · Disconnect / reconnect</text>
+</svg>

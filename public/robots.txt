@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /render/
+
+Sitemap: https://radiusfiber.com/sitemap-index.xml

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.env
+.agents/
+.claude/
+
+# Internal ops docs (server addresses, router details) live in the private isp-backend repo, not here.
+deploy/
+LAUNCH-CHECKLIST.md

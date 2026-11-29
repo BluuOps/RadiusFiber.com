@@ -1,0 +1,28 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import { modules } from "../data/modules";
+---
+<Base title="Page not found" description="This page could not be found. Explore the RadiusFiber platform, its modules, or book a demo." noindex>
+  <section class="nf">
+    <div class="container">
+      <p class="eyebrow">404</p>
+      <h1 class="h-display">This link doesn't reach a customer.</h1>
+      <p class="lead">The page you were looking for has moved or never existed. Try one of these instead.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/">Back to home</a>
+        <a class="btn btn-secondary" href="/platform">Explore Platform</a>
+      </div>
+      <ul role="list">
+        {modules.map((m) => <li><a href={`/platform/${m.slug}`}><Icon name={m.icon} size={16} />{m.name}</a></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>
+<style>
+  .nf { padding: clamp(64px, 10vw, 140px) 0; }
+  .nf .container { display: grid; gap: 22px; justify-items: start; max-width: 860px; margin-left: max(0px, calc((100vw - var(--container)) / 2 - var(--gutter))); }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  ul { list-style: none; padding: 24px 0 0; margin: 16px 0 0; border-top: 1px solid var(--rf-border); display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  ul a { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; text-decoration: none; font-weight: 500; }
+</style>

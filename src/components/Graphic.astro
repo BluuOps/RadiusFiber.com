@@ -1,0 +1,21 @@
+---
+// Inlines an SVG from public/graphics so it inherits page fonts and exposes its
+// <title>/<desc> to assistive tech. The same file is published as a standalone asset.
+// Inline <style> in SVG is document-global, so its selectors are scoped to this instance.
+import fs from "node:fs";
+import path from "node:path";
+interface Props { name: string; class?: string }
+const { name, class: className } = Astro.props;
+const scope = `g-${name}`;
+const raw = fs.readFileSync(path.join(process.cwd(), "public", "graphics", `${name}.svg`), "utf8");
+const svg = raw
+  .replace(/<\?xml[^>]*>\s*/, "")
+  .replace("<svg ", `<svg id="${scope}" class="graphic" `)
+  .replace(/<style>([\s\S]*?)<\/style>/, (_, css: string) =>
+    `<style>${css.replace(/(^|})\s*([^{}]+)\{/g, (_m, end: string, sel: string) =>
+      `${end}${sel.split(",").map((s) => `#${scope} ${s.trim()}`).join(",")}{`)}</style>`);
+---
+<div class:list={["graphic-wrap", className]} set:html={svg} />
+<style>
+  .graphic-wrap :global(svg.graphic) { width: 100%; height: auto; }
+</style>

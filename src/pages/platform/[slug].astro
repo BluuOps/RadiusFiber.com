@@ -1,0 +1,180 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import Graphic from "../../components/Graphic.astro";
+import ProductShowcase from "../../components/ProductShowcase.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import Workflow from "../../components/Workflow.astro";
+import RadiusSequence from "../../components/RadiusSequence.astro";
+import { modules, moduleBySlug, type Module } from "../../data/modules";
+import { SITE } from "../../site";
+
+export function getStaticPaths() {
+  return modules.map((m) => ({ params: { slug: m.slug }, props: { module: m } }));
+}
+interface Props { module: Module }
+const { module: m } = Astro.props;
+
+// Visual used to explain each module. Only real product views and topology diagrams.
+const visuals: Record<string, "showcase" | "radius" | "network" | "workflow"> = {
+  "network-operations": "showcase",
+  "radius-aaa": "radius",
+  infrastructure: "network",
+  "olt-management": "network",
+  "fault-management": "network",
+  "crm-customers": "workflow",
+  "billing-payments": "workflow",
+  "field-operations": "workflow",
+};
+const visual = visuals[m.slug];
+const related = m.related.map((s) => moduleBySlug(s)!).filter(Boolean);
+const url = `${SITE.url}/platform/${m.slug}`;
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE.url },
+      { "@type": "ListItem", position: 2, name: "Platform", item: `${SITE.url}/platform` },
+      { "@type": "ListItem", position: 3, name: m.name, item: url },
+    ],
+  },
+];
+---
+<Base title={`${m.name} for ISPs`} description={`${m.summary} Part of the RadiusFiber OSS/BSS for ISPs.`} jsonLd={jsonLd}>
+  <section class="mhero">
+    <div class="container">
+      <nav aria-label="Breadcrumb" class="crumbs">
+        <ol role="list">
+          <li><a href="/platform">Platform</a></li>
+          <li aria-current="page">{m.name}</li>
+        </ol>
+      </nav>
+      <div class="mhero-grid">
+        <div class="mhero-copy">
+          <span class="micon"><Icon name={m.icon} size={24} /></span>
+          <p class="eyebrow">{m.group}</p>
+          <h1 class="h-display">{m.name}</h1>
+          <p class="lead">{m.intro}</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="/contact">Book a Demo <Icon name="arrow-right" size={18} class="arrow" /></a>
+            <a class="btn btn-secondary" href="/platform">All modules</a>
+          </div>
+        </div>
+        <aside class="where" aria-label="Where it lives in the workspace">
+          <p class="where-k">In the workspace</p>
+          <p class="where-v"><Icon name="layout-dashboard" size={16} /> {m.workspace}</p>
+          <p class="where-k">Works with</p>
+          <ul role="list">
+            {related.map((r) => <li><a href={`/platform/${r.slug}`}><Icon name={r.icon} size={16} />{r.name}</a></li>)}
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class:list={["visual", { "visual--dark": visual === "radius" }]}>
+    <div class="container">
+      {visual === "showcase" && <ProductShowcase />}
+      {visual === "radius" && <div class="radius-wrap"><RadiusSequence /></div>}
+      {visual === "network" && (
+        <div class="net">
+          <Graphic name="network-architecture" class="diagram-wide" />
+          <Graphic name="network-architecture-vertical" class="diagram-tall" />
+        </div>
+      )}
+      {visual === "workflow" && <div class="wf"><Workflow /></div>}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Capabilities</p>
+        <h2 class="h-section">What {m.name} does today.</h2>
+      </div>
+      <ul class="caps" role="list" data-reveal>
+        {m.capabilities.map((c) => (
+          <li>
+            <span class="cap-i"><Icon name="check" size={18} /></span>
+            <h3 class="h-card">{c.title}</h3>
+            <p class="muted">{c.body}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--alt related">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Connected modules</p>
+        <h2 class="h-section">Part of one workspace.</h2>
+      </div>
+      <ul class="rel" role="list">
+        {related.map((r) => (
+          <li>
+            <a href={`/platform/${r.slug}`}>
+              <span class="rel-i"><Icon name={r.icon} size={20} /></span>
+              <span class="h-card">{r.name}</span>
+              <span class="muted">{r.summary}</span>
+              <span class="rel-more">Learn more <Icon name="arrow-right" size={15} /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand title={`See ${m.name} in the RadiusFiber workspace.`} />
+</Base>
+
+<style>
+  .mhero { padding: clamp(32px, 4vw, 56px) 0 clamp(48px, 6vw, 80px); background: linear-gradient(180deg, var(--rf-surface-alt), var(--rf-surface)); }
+  .crumbs ol { list-style: none; margin: 0 0 clamp(32px, 4vw, 56px); padding: 0; display: flex; gap: 8px; font-size: 0.875rem; color: var(--rf-text-muted); }
+  .crumbs li + li::before { content: "/"; margin-right: 8px; color: var(--rf-border-strong); }
+  .crumbs a { color: var(--rf-text-muted); text-decoration: none; }
+  .crumbs a:hover { color: var(--rf-blue); }
+  .mhero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: clamp(32px, 6vw, 96px); align-items: end; }
+  .mhero-copy { display: grid; gap: 20px; justify-items: start; max-width: 760px; }
+  .micon { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 14px; background: var(--rf-navy); color: #fff; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+  .where { border-left: 1px solid var(--rf-border-strong); padding-left: 24px; display: grid; gap: 8px; align-content: start; }
+  .where-k { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rf-text-muted); }
+  .where-k + * { margin-bottom: 16px; }
+  .where-v { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--rf-navy); }
+  .where-v :global(svg) { color: var(--rf-teal); }
+  .where ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .where ul a { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; color: var(--rf-text); text-decoration: none; font-weight: 500; }
+  .where ul a :global(svg) { color: var(--rf-blue); }
+  .where ul a:hover { color: var(--rf-blue); }
+
+  .visual { padding-bottom: clamp(24px, 4vw, 48px); }
+  .visual--dark .container { }
+  .radius-wrap { background: var(--rf-navy-ink); border-radius: var(--radius-lg); padding: clamp(24px, 5vw, 56px); display: grid; place-items: center; }
+  .radius-wrap :global(.seq) { width: 100%; max-width: 720px; }
+  .net, .wf { border: 1px solid var(--rf-border); border-radius: var(--radius-lg); padding: clamp(16px, 3vw, 40px); background: #fff; }
+  .net :global(.diagram-tall) { display: none; }
+  @media (max-width: 720px) {
+    .net :global(.diagram-wide) { display: none; }
+    .net :global(.diagram-tall) { display: block; }
+  }
+
+  .caps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px clamp(32px, 5vw, 72px); }
+  .caps li { display: grid; grid-template-columns: 36px 1fr; column-gap: 16px; row-gap: 6px; padding-top: 24px; border-top: 1px solid var(--rf-border-strong); }
+  .caps .cap-i { grid-row: span 2; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--rf-blue-tint); color: var(--rf-blue); }
+
+  .rel { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .rel a { height: 100%; display: grid; gap: 10px; align-content: start; padding: 24px; border-radius: var(--radius); border: 1px solid var(--rf-border); background: #fff; color: var(--rf-text); text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s; }
+  .rel a:hover { border-color: var(--rf-blue); box-shadow: var(--shadow-card); color: var(--rf-text); }
+  .rel .h-card { color: var(--rf-navy); }
+  .rel-i { color: var(--rf-blue); }
+  .rel-more { display: inline-flex; align-items: center; gap: 6px; font-size: 0.875rem; font-weight: 600; color: var(--rf-blue); }
+
+  @media (max-width: 900px) {
+    .mhero-grid { grid-template-columns: 1fr; }
+    .where { border-left: 0; border-top: 1px solid var(--rf-border-strong); padding: 20px 0 0; }
+    .rel { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) { .caps { grid-template-columns: 1fr; } }
+</style>

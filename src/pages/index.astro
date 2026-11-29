@@ -1,0 +1,263 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import ProductShowcase from "../components/ProductShowcase.astro";
+import Graphic from "../components/Graphic.astro";
+import FibreRule from "../components/FibreRule.astro";
+import CtaBand from "../components/CtaBand.astro";
+import Workflow from "../components/Workflow.astro";
+import RadiusSequence from "../components/RadiusSequence.astro";
+import { modules, moduleBySlug } from "../data/modules";
+import { ispTraits } from "../data/site-content";
+import { SITE } from "../site";
+
+const radius = moduleBySlug("radius-aaa")!;
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "RadiusFiber",
+    url: SITE.url,
+    applicationCategory: "BusinessApplication",
+    applicationSubCategory: "OSS/BSS for internet service providers",
+    operatingSystem: "Web browser",
+    description: SITE.description,
+    publisher: { "@id": `${SITE.url}/#organization` },
+    featureList: modules.map((m) => m.name),
+  },
+];
+---
+<Base jsonLd={jsonLd}>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">OSS/BSS for modern internet service providers</p>
+        <h1 class="h-display">Run your ISP<br /><span class="accent">from one platform.</span></h1>
+        <p class="lead">
+          RadiusFiber connects customer management, RADIUS, network operations, billing and field
+          operations in one workspace built for modern ISPs.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/contact">Book a Demo <Icon name="arrow-right" size={18} class="arrow" /></a>
+          <a class="btn btn-secondary" href="/platform">Explore Platform</a>
+        </div>
+        <ul class="hero-points" role="list">
+          <li><Icon name="check" size={16} /> PPPoE RADIUS built in</li>
+          <li><Icon name="check" size={16} /> Fibre records down to the core</li>
+          <li><Icon name="check" size={16} /> Multi-tenant by design</li>
+        </ul>
+      </div>
+      <div class="hero-visual">
+        <ProductShowcase tilt />
+      </div>
+    </div>
+  </section>
+
+  <!-- Modules -->
+  <section class="section section--alt" id="platform">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">The platform</p>
+        <h2 class="h-section">Eight modules. One subscriber record.</h2>
+        <p class="lead">Every module works on the same customers, accounts and network data, so a change in one place is visible everywhere it matters.</p>
+      </div>
+      <ul class="module-grid" role="list" data-reveal>
+        {modules.map((m) => (
+          <li>
+            <a href={`/platform/${m.slug}`} class="module">
+              <span class="module-icon"><Icon name={m.icon} size={20} /></span>
+              <span class="h-card module-name">{m.name}</span>
+              <span class="module-sum">{m.summary}</span>
+              <span class="module-more">Learn more <Icon name="arrow-right" size={15} /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section" id="how-it-works">
+    <div class="container">
+      <div class="section-head section-head--center" data-reveal>
+        <p class="eyebrow">How it works</p>
+        <h2 class="h-section">From sign-up to renewal, in one flow.</h2>
+        <p class="lead">A new subscriber moves through every team without being re-entered. Each step happens in its own module, on the same record.</p>
+      </div>
+      <div data-reveal><Workflow /></div>
+    </div>
+  </section>
+
+  <!-- RADIUS -->
+  <section class="section dark">
+    <div class="container split">
+      <div class="split-copy" data-reveal>
+        <p class="eyebrow on-dark">RADIUS &amp; AAA</p>
+        <h2 class="h-section">RADIUS that knows your customers.</h2>
+        <p class="lead">
+          Authentication, plans and accounting live next to the CRM and payment ledger. When a
+          subscriber calls, support sees their session, plan and expiry on one screen.
+        </p>
+        <ul class="checks" role="list">
+          {radius.capabilities.map((c) => (
+            <li><Icon name="check" size={18} /><span><b>{c.title}.</b> {c.body}</span></li>
+          ))}
+        </ul>
+        <a class="text-link on-dark" href="/platform/radius-aaa">Explore RADIUS &amp; AAA <Icon name="arrow-right" size={16} /></a>
+      </div>
+      <div class="split-visual" data-reveal><RadiusSequence /></div>
+    </div>
+  </section>
+
+  <!-- Fibre -->
+  <section class="section" id="network">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Infrastructure &amp; OLT</p>
+        <h2 class="h-section">Your outside plant, documented to the core.</h2>
+        <p class="lead">Model the network the way it is built, from OLT to closure to MST to client drop. When a customer calls, you can trace the exact core that serves them.</p>
+      </div>
+      <div class="diagram" data-reveal>
+        <Graphic name="network-architecture" class="diagram-wide" />
+        <Graphic name="network-architecture-vertical" class="diagram-tall" />
+      </div>
+      <FibreRule />
+      <div class="trio">
+        <div>
+          <h3 class="h-card">Splices and closures</h3>
+          <p class="muted">Record every splice between incoming and outgoing cores at each closure.</p>
+        </div>
+        <div>
+          <h3 class="h-card">Splitter port allocation</h3>
+          <p class="muted">Configure splitters in each MST and assign free ports visually.</p>
+        </div>
+        <div>
+          <h3 class="h-card">Core trace and re-route</h3>
+          <p class="muted">Follow any core end to end, then re-route used cores when the plant changes.</p>
+        </div>
+      </div>
+      <div class="link-row">
+        <a class="text-link" href="/platform/infrastructure">Explore Infrastructure <Icon name="arrow-right" size={16} /></a>
+        <a class="text-link" href="/platform/olt-management">Explore OLT Management <Icon name="arrow-right" size={16} /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- For ISPs -->
+  <section class="section section--alt" id="for-isps">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">For ISPs</p>
+        <h2 class="h-section">Built for the way ISPs actually operate.</h2>
+        <p class="lead">RadiusFiber is designed for operators who run many subscribers, many staff and sometimes many brands, all from one workspace.</p>
+      </div>
+      <ul class="traits" role="list" data-reveal>
+        {ispTraits.map((t) => (
+          <li>
+            <span class="trait-icon"><Icon name={t.icon} size={20} /></span>
+            <h3 class="h-card">{t.title}</h3>
+            <p class="muted">{t.body}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  /* Hero */
+  .hero { position: relative; overflow: hidden; padding: clamp(40px, 5vw, 72px) 0 clamp(64px, 7vw, 96px); }
+  .hero-grid-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgb(0 40 112 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(0 40 112 / 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 70% 70% at 75% 40%, #000 20%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 70% at 75% 40%, #000 20%, transparent 75%);
+  }
+  .hero-inner { position: relative; display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 56px; align-items: center; }
+  .hero-copy { display: grid; gap: 24px; justify-items: start; }
+  .hero-copy h1 { margin-top: 4px; }
+  .accent { color: var(--rf-blue); }
+  .hero-copy .lead { max-width: 520px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+  .hero-points { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 10px 20px; font-size: 0.875rem; color: var(--rf-text-muted); }
+  .hero-points li { display: inline-flex; align-items: center; gap: 6px; }
+  .hero-points :global(svg) { color: var(--rf-teal); }
+  .hero-visual { margin-right: calc(var(--gutter) * -1 - max(0px, (100vw - 1280px) / 2) + 24px); }
+
+  @media (max-width: 1100px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-copy { max-width: 680px; }
+    .hero-visual { margin-right: 0; }
+  }
+  @media (max-width: 700px) {
+    .hero-visual { margin-inline: calc(var(--gutter) * -1); padding: 0 0 24px var(--gutter); overflow: hidden; }
+    .hero-visual :global(.showcase) { width: 175%; }
+    .hero-visual :global(.phone-wrap) { width: 24cqw; }
+    .hero-visual :global(figcaption) { max-width: 56cqw; text-align: left; }
+  }
+
+  /* Modules */
+  .module-grid {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border: 1px solid var(--rf-border); border-radius: var(--radius-lg); overflow: hidden; background: var(--rf-border); gap: 1px;
+  }
+  .module {
+    height: 100%; display: grid; gap: 10px; align-content: start;
+    padding: 28px 26px 26px; background: var(--rf-surface); color: var(--rf-text); text-decoration: none;
+    transition: background-color 0.2s;
+  }
+  .module:hover { background: #fbfdff; color: var(--rf-text); }
+  .module-icon { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 10px; background: var(--rf-blue-tint); color: var(--rf-blue); margin-bottom: 6px; }
+  .module-name { color: var(--rf-navy); }
+  .module-sum { font-size: 0.9375rem; line-height: 1.55; color: var(--rf-text-muted); }
+  .module-more { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 0.875rem; font-weight: 600; color: var(--rf-blue); }
+  .module-more :global(svg) { transition: transform 0.2s var(--ease); }
+  .module:hover .module-more :global(svg) { transform: translateX(3px); }
+  @media (max-width: 1024px) { .module-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .module-grid { grid-template-columns: 1fr; } .module { padding: 22px 20px; } }
+
+  /* Dark RADIUS section */
+  .dark { background: var(--rf-navy-ink); color: var(--rf-text-on-dark); position: relative; overflow: hidden; }
+  .dark::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 60% 80% at 85% 20%, rgb(0 112 208 / 0.22), transparent 60%);
+  }
+  .dark h2 { color: #fff; }
+  .dark .lead { color: var(--rf-text-on-dark-muted); }
+  .eyebrow.on-dark { color: var(--rf-blue-bright); }
+  .split { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(40px, 6vw, 88px); align-items: center; }
+  .split-copy { display: grid; gap: 22px; justify-items: start; }
+  .checks { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 14px; }
+  .checks li { display: grid; grid-template-columns: 18px 1fr; gap: 12px; color: var(--rf-text-on-dark-muted); font-size: 0.9375rem; line-height: 1.55; }
+  .checks b { color: #fff; font-weight: 600; }
+  .checks :global(svg) { color: var(--rf-blue-bright); margin-top: 3px; }
+  .text-link.on-dark { color: #fff; }
+  @media (max-width: 960px) { .split { grid-template-columns: 1fr; } }
+
+  /* Fibre */
+  .diagram { margin-bottom: 8px; }
+  .diagram :global(.diagram-tall) { display: none; }
+  @media (max-width: 720px) {
+    .diagram :global(.diagram-wide) { display: none; }
+    .diagram :global(.diagram-tall) { display: block; max-width: 420px; margin-inline: auto; }
+  }
+  .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 48px); }
+  .trio > div { display: grid; gap: 8px; align-content: start; }
+  .link-row { display: flex; flex-wrap: wrap; gap: 12px 32px; margin-top: 40px; }
+  @media (max-width: 760px) { .trio { grid-template-columns: 1fr; } }
+
+  /* Traits */
+  .traits { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px clamp(24px, 4vw, 56px); }
+  .traits li { display: grid; gap: 10px; align-content: start; padding-top: 24px; border-top: 1px solid var(--rf-border-strong); }
+  .trait-icon { color: var(--rf-blue); }
+  @media (max-width: 900px) { .traits { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .traits { grid-template-columns: 1fr; gap: 32px; } }
+</style>

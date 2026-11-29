@@ -1,0 +1,37 @@
+---
+import { demoSessions } from "../../data/demo";
+const total = demoSessions.reduce((a, s) => a + s.value, 0);
+const r = 38, c = 2 * Math.PI * r, gap = 2.2;
+let offset = 0;
+const segs = demoSessions.map((s) => {
+  const len = (s.value / total) * c;
+  const seg = { ...s, dash: `${Math.max(len - gap, 0)} ${c}`, off: -offset };
+  offset += len;
+  return seg;
+});
+---
+<div class="donut">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="50" cy="50" r={r} fill="none" stroke="var(--rf-surface-sunk)" stroke-width="11" />
+    {segs.map((s) => (
+      <circle cx="50" cy="50" r={r} fill="none" stroke={s.color} stroke-width="11" stroke-dasharray={s.dash} stroke-dashoffset={s.off} transform="rotate(-90 50 50)" />
+    ))}
+    <text x="50" y="50" text-anchor="middle" class="d-v">{total}</text>
+    <text x="50" y="63" text-anchor="middle" class="d-l">Total sessions</text>
+  </svg>
+  <ul class="legend">
+    {demoSessions.map((s) => (
+      <li><span class="sw" style={`background:${s.color}`}></span>{s.label}<b>{s.value}</b></li>
+    ))}
+  </ul>
+</div>
+<style>
+  .donut { display: grid; gap: 1em; justify-items: center; }
+  svg { width: 72%; max-width: 13em; }
+  .d-v { font-family: var(--font-sans); font-size: 17px; font-weight: 650; fill: var(--rf-text); }
+  .d-l { font-family: var(--font-sans); font-size: 6.4px; fill: #7b8799; }
+  .legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5em 1.2em; font-size: 0.95em; color: #5b687b; }
+  .legend li { display: inline-flex; align-items: center; gap: 0.45em; }
+  .legend b { color: var(--rf-text); font-weight: 600; }
+  .sw { width: 0.7em; height: 0.7em; border-radius: 50%; }
+</style>

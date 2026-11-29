@@ -1,0 +1,37 @@
+---
+// Subscriber lifecycle: the wide SVG on larger screens, an ordered list on phones.
+import Icon from "./Icon.astro";
+import Graphic from "./Graphic.astro";
+import { workflow } from "../data/site-content";
+---
+<div class="workflow">
+  <div class="workflow-wide"><Graphic name="oss-bss-workflow" /></div>
+  <ol class="workflow-list" role="list">
+    {workflow.map((s) => (
+      <li>
+        <span class="wf-icon"><Icon name={s.icon} size={20} /></span>
+        <div>
+          <p class="wf-n">{s.n} · {s.module}</p>
+          <p class="wf-t">{s.title}</p>
+          <p class="wf-b">{s.body}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</div>
+<style>
+  .workflow-wide { margin-inline: auto; max-width: 1120px; }
+  .workflow-list { display: none; list-style: none; margin: 0; padding: 0; }
+  @media (max-width: 900px) {
+    .workflow-wide { display: none; }
+    .workflow-list { display: grid; }
+    .workflow-list li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; padding-bottom: 28px; position: relative; }
+    .workflow-list li:last-child { padding-bottom: 0; }
+    .workflow-list li:not(:last-child)::before { content: ""; position: absolute; left: 21px; top: 44px; bottom: 0; width: 2px; background: var(--rf-border); }
+    .wf-icon { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--rf-border); color: var(--rf-blue); background: #fff; }
+    .workflow-list li:last-child .wf-icon { background: var(--rf-blue); border-color: var(--rf-blue); color: #fff; }
+    .wf-n { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rf-blue); }
+    .wf-t { font-weight: 620; color: var(--rf-navy); font-size: 1.0625rem; margin-top: 2px; }
+    .wf-b { color: var(--rf-text-muted); font-size: 0.9375rem; margin-top: 2px; }
+  }
+</style>

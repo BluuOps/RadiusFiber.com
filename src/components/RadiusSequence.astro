@@ -1,0 +1,45 @@
+---
+// RADIUS AAA exchange: sequence diagram on larger screens, step list on phones.
+import Graphic from "./Graphic.astro";
+const steps = [
+  { from: "Subscriber", to: "NAS", msg: "PPPoE session request" },
+  { from: "NAS", to: "RadiusFiber", msg: "Access-Request", note: "Username and password" },
+  { from: "RadiusFiber", to: "RadiusFiber", msg: "Checks account, plan, zone and expiry" },
+  { from: "RadiusFiber", to: "NAS", msg: "Access-Accept", note: "Service plan attributes", ret: true },
+  { from: "NAS", to: "Subscriber", msg: "Session online", ret: true },
+  { from: "NAS", to: "RadiusFiber", msg: "Accounting", note: "Start, interim and stop" },
+];
+---
+<div class="seq">
+  <div class="seq-wide"><Graphic name="radius-aaa" /></div>
+  <ol class="seq-list" role="list">
+    {steps.map((s) => (
+      <li class:list={{ ret: s.ret }}>
+        <p class="route">{s.from === s.to ? s.from : `${s.from} → ${s.to}`}</p>
+        <p class="msg">{s.msg}</p>
+        {s.note && <p class="note">{s.note}</p>}
+      </li>
+    ))}
+    <li class="ws">
+      <p class="route">RadiusFiber workspace</p>
+      <p class="msg">Live sessions, customer record, recharges, disconnect and reconnect</p>
+    </li>
+  </ol>
+</div>
+<style>
+  .seq-list { display: none; list-style: none; margin: 0; padding: 0; }
+  @media (max-width: 640px) {
+    .seq-wide { display: none; }
+    .seq-list { display: grid; gap: 10px; counter-reset: s; }
+    li { counter-increment: s; position: relative; padding: 14px 16px 14px 52px; border-radius: 12px; border: 1px solid rgb(255 255 255 / 0.14); background: rgb(255 255 255 / 0.04); }
+    li::before { content: counter(s, decimal-leading-zero); position: absolute; left: 16px; top: 15px; font-family: var(--font-mono); font-size: 0.75rem; color: var(--rf-blue-bright); }
+    li.ret { border-style: dashed; border-color: rgb(90 176 255 / 0.45); }
+    li.ws { background: #fff; border-color: #fff; }
+    li.ws::before { content: "→"; color: var(--rf-blue); }
+    .route { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rf-text-on-dark-muted); }
+    .msg { color: #fff; font-weight: 600; margin-top: 2px; }
+    .note { color: var(--rf-text-on-dark-muted); font-size: 0.875rem; }
+    li.ws .route { color: var(--rf-blue); }
+    li.ws .msg { color: var(--rf-navy); }
+  }
+</style>

@@ -1,0 +1,189 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import { modules } from "../data/modules";
+import { SITE } from "../site";
+
+// Set PUBLIC_DEMO_FORM_ENDPOINT to a form backend (e.g. a CRM webhook) to receive
+// submissions directly. Without it the form opens a pre-filled email to sales.
+const endpoint = import.meta.env.PUBLIC_DEMO_FORM_ENDPOINT as string | undefined;
+// Requests are accepted only once an owner-approved inbox (or form endpoint) exists.
+const open = Boolean(SITE.salesEmail || endpoint);
+---
+<Base title="Book a Demo" description="Book a walkthrough of the RadiusFiber OSS/BSS workspace for your ISP: CRM, RADIUS, fibre infrastructure, billing and field operations.">
+  <section class="contact">
+    <div class="container grid">
+      <div class="intro">
+        <p class="eyebrow">Book a demo</p>
+        <h1 class="h-display">See RadiusFiber with your network in mind.</h1>
+        <p class="lead">Tell us about your ISP and we will walk you through the workspace using scenarios that match how you operate.</p>
+        <ul class="expect" role="list">
+          <li><Icon name="check" size={18} /><span>A guided tour of the modules you care about</span></li>
+          <li><Icon name="check" size={18} /><span>How your subscribers, PPPoE accounts and fibre records would map in</span></li>
+          <li><Icon name="check" size={18} /><span>Answers on rollout, data import and multi-tenant setup</span></li>
+        </ul>
+        {SITE.salesEmail && <p class="direct">Prefer email? <a href={`mailto:${SITE.salesEmail}`}>{SITE.salesEmail}</a></p>}
+      </div>
+
+      {open ? (
+      <form
+        class="form"
+        method="post"
+        action={endpoint ?? `mailto:${SITE.salesEmail}?subject=RadiusFiber%20demo%20request`}
+        enctype={endpoint ? undefined : "text/plain"}
+        data-endpoint={endpoint ?? ""}
+        data-email={SITE.salesEmail}
+        novalidate
+      >
+        <div class="row2">
+          <div class="field">
+            <label for="name">Full name</label>
+            <input id="name" name="name" autocomplete="name" required aria-describedby="name-err" />
+            <p class="err" id="name-err" hidden>Enter your name.</p>
+          </div>
+          <div class="field">
+            <label for="email">Work email</label>
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-err" />
+            <p class="err" id="email-err" hidden>Enter a valid email address, like name@isp.com.</p>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="company">ISP / company</label>
+            <input id="company" name="company" autocomplete="organization" required aria-describedby="company-err" />
+            <p class="err" id="company-err" hidden>Enter your company name.</p>
+          </div>
+          <div class="field">
+            <label for="subscribers">Subscribers <span class="opt">(optional)</span></label>
+            <select id="subscribers" name="subscribers">
+              <option value="">Select a range</option>
+              <option>Under 500</option>
+              <option>500 – 2,000</option>
+              <option>2,000 – 10,000</option>
+              <option>10,000 – 50,000</option>
+              <option>50,000+</option>
+            </select>
+          </div>
+        </div>
+        <fieldset class="field">
+          <legend>Modules you're interested in <span class="opt">(optional)</span></legend>
+          <div class="checks">
+            {modules.map((m) => (
+              <label class="check"><input type="checkbox" name="modules" value={m.name} /><span>{m.name}</span></label>
+            ))}
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="message">What would you like to see? <span class="opt">(optional)</span></label>
+          <textarea id="message" name="message" rows="4"></textarea>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Request demo <Icon name="arrow-right" size={18} class="arrow" /></button>
+        <p class="status" role="status" aria-live="polite"></p>
+      </form>
+      ) : (
+        <div class="form pending" role="status">
+          <p class="pending-title">Demo requests are not open yet.</p>
+          <p class="muted">We are finalising how we receive requests. Please check back soon.</p>
+        </div>
+      )}
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("form.form");
+  if (form) setupForm(form);
+  function setupForm(form: HTMLFormElement) {
+  const status = form.querySelector<HTMLElement>(".status")!;
+  const required = ["name", "email", "company"] as const;
+
+  const check = (id: string) => {
+    const input = form.querySelector<HTMLInputElement>(`#${id}`)!;
+    const err = form.querySelector<HTMLElement>(`#${id}-err`)!;
+    const ok = input.checkValidity() && input.value.trim() !== "";
+    input.setAttribute("aria-invalid", String(!ok));
+    err.hidden = ok;
+    return ok;
+  };
+  required.forEach((id) => form.querySelector(`#${id}`)!.addEventListener("blur", () => check(id)));
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const results = required.map(check);
+    if (results.includes(false)) {
+      form.querySelector<HTMLElement>(`#${required[results.indexOf(false)]}`)!.focus();
+      return;
+    }
+    const data = new FormData(form);
+    const endpoint = form.dataset.endpoint;
+    if (endpoint) {
+      const btn = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+      btn.disabled = true;
+      status.textContent = "Sending…";
+      try {
+        const res = await fetch(endpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        status.textContent = "Thanks, your request has been sent. We'll be in touch soon.";
+      } catch {
+        status.textContent = `Something went wrong. Please email ${form.dataset.email}.`;
+      } finally {
+        btn.disabled = false;
+      }
+      return;
+    }
+    const lines = [
+      `Name: ${data.get("name")}`,
+      `Email: ${data.get("email")}`,
+      `Company: ${data.get("company")}`,
+      `Subscribers: ${data.get("subscribers") || "-"}`,
+      `Modules: ${data.getAll("modules").join(", ") || "-"}`,
+      "",
+      String(data.get("message") || ""),
+    ];
+    window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent("RadiusFiber demo request")}&body=${encodeURIComponent(lines.join("\n"))}`;
+    status.textContent = `Your email app should open with the request filled in. Nothing is sent until you send that email. If no email app opened, write to ${form.dataset.email}.`;
+  });
+  }
+</script>
+
+<style>
+  .contact { padding: clamp(40px, 6vw, 96px) 0 var(--section-y); background: linear-gradient(180deg, var(--rf-surface-alt), var(--rf-surface) 60%); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+  .intro { display: grid; gap: 22px; position: sticky; top: 104px; }
+  .expect { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 12px; }
+  .expect li { display: grid; grid-template-columns: 18px 1fr; gap: 12px; }
+  .expect :global(svg) { color: var(--rf-teal); margin-top: 3px; }
+  .direct { color: var(--rf-text-muted); font-size: 0.9375rem; }
+
+  .form { display: grid; gap: 20px; padding: clamp(24px, 4vw, 40px); background: #fff; border: 1px solid var(--rf-border); border-radius: var(--radius-lg); box-shadow: var(--shadow-lift); }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .field { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
+  label, legend { font-size: 0.875rem; font-weight: 600; color: var(--rf-navy); padding: 0; }
+  legend { margin-bottom: 8px; }
+  .opt { font-weight: 400; color: var(--rf-text-muted); }
+  input:not([type=checkbox]), select, textarea {
+    width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid var(--rf-border-strong); border-radius: 10px;
+    font: inherit; font-size: 1rem; color: var(--rf-text); background: #fff; transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  textarea { resize: vertical; min-height: 112px; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--rf-blue); box-shadow: 0 0 0 3px rgb(0 112 208 / 0.18); }
+  [aria-invalid="true"] { border-color: var(--rf-danger) !important; }
+  .err { font-size: 0.8125rem; color: #c62828; }
+  .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .check { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--rf-border); border-radius: 10px; font-weight: 500; color: var(--rf-text); cursor: pointer; }
+  .check:has(input:checked) { border-color: var(--rf-blue); background: var(--rf-blue-tint); }
+  .check input { width: 18px; height: 18px; accent-color: var(--rf-blue); flex-shrink: 0; }
+  .pending { align-content: start; }
+  .pending-title { font-size: 1.125rem; font-weight: 600; color: var(--rf-navy); }
+  .status { font-size: 0.9375rem; color: var(--rf-text-muted); min-height: 1.5em; }
+  button[disabled] { opacity: 0.7; cursor: progress; }
+
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; }
+    .intro { position: static; }
+  }
+  @media (max-width: 560px) {
+    .row2, .checks { grid-template-columns: 1fr; }
+  }
+</style>

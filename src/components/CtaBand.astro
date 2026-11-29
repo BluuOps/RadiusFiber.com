@@ -1,0 +1,34 @@
+---
+import Icon from "./Icon.astro";
+interface Props { title?: string; body?: string }
+const {
+  title = "See RadiusFiber running your network.",
+  body = "Walk through the workspace with our team: customers, RADIUS, fibre records and the NOC dashboard, using your own scenarios.",
+} = Astro.props;
+---
+<section class="cta">
+  <div class="container cta-inner">
+    <div>
+      <h2 class="h-section">{title}</h2>
+      <p>{body}</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-on-dark" href="/contact">Book a Demo <Icon name="arrow-right" size={18} class="arrow" /></a>
+      <a class="btn btn-ghost-dark" href="/platform">Explore Platform</a>
+    </div>
+  </div>
+</section>
+<style>
+  .cta { background: var(--rf-navy); color: var(--rf-text-on-dark); position: relative; overflow: hidden; }
+  .cta::after {
+    content: ""; position: absolute; right: -10%; top: -60%; width: 60%; height: 220%; pointer-events: none;
+    background: repeating-linear-gradient(115deg, transparent 0 22px, rgb(90 176 255 / 0.07) 22px 23px);
+    mask-image: radial-gradient(closest-side, #000, transparent);
+    -webkit-mask-image: radial-gradient(closest-side, #000, transparent);
+  }
+  .cta-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1.4fr auto; gap: 40px; align-items: center; padding-block: clamp(64px, 8vw, 104px); }
+  h2 { color: #fff; max-width: 640px; }
+  p { margin-top: 16px; max-width: 620px; color: var(--rf-text-on-dark-muted); font-size: 1.0625rem; }
+  .cta-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  @media (max-width: 860px) { .cta-inner { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,78 @@
+---
+import { modules } from "../data/modules";
+import { SITE } from "../site";
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container">
+    <div class="top">
+      <div class="brand-col">
+        <a href="/" aria-label="RadiusFiber home">
+          <img src="/brand/radiusfiber-logo-reverse.svg" alt="RadiusFiber" width="183" height="40" loading="lazy" decoding="async" />
+        </a>
+        <p>OSS/BSS for modern internet service providers. Operate, connect and scale from one workspace.</p>
+        <a class="btn btn-on-dark btn-sm" href="/contact">Book a Demo</a>
+      </div>
+
+      <nav class="cols" aria-label="Footer">
+        <div>
+          <p class="col-title">Platform</p>
+          <ul role="list">
+            {modules.map((m) => <li><a href={`/platform/${m.slug}`}>{m.name}</a></li>)}
+          </ul>
+        </div>
+        <div>
+          <p class="col-title">Product</p>
+          <ul role="list">
+            <li><a href="/platform">Platform overview</a></li>
+            <li><a href="/#how-it-works">How it works</a></li>
+            <li><a href="/#for-isps">For ISPs</a></li>
+            {SITE.showAppSignIn && <li><a href={SITE.appUrl}>Sign in</a></li>}
+          </ul>
+        </div>
+        <div>
+          <p class="col-title">Company</p>
+          <ul role="list">
+            <li><a href="/contact">Contact sales</a></li>
+            {SITE.salesEmail && <li><a href={`mailto:${SITE.salesEmail}`}>{SITE.salesEmail}</a></li>}
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <div class="bottom">
+      <p>© {year} RadiusFiber. All rights reserved.</p>
+      <ul class="legal" role="list">
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/terms">Terms</a></li>
+      </ul>
+      <p class="tag">Operate <span aria-hidden="true">·</span> Connect <span aria-hidden="true">·</span> Scale</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--rf-navy-ink); color: var(--rf-text-on-dark-muted); padding: 72px 0 32px; font-size: 0.9375rem; }
+  .top { display: grid; grid-template-columns: minmax(240px, 1fr) 2fr; gap: 64px; padding-bottom: 56px; border-bottom: 1px solid rgb(255 255 255 / 0.1); }
+  .brand-col { display: grid; gap: 20px; align-content: start; justify-items: start; }
+  .brand-col img { height: 40px; width: auto; }
+  .brand-col p { max-width: 320px; line-height: 1.6; }
+  .cols { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 32px; }
+  .col-title { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: #fff; margin-bottom: 16px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  a:not(.btn) { color: var(--rf-text-on-dark-muted); text-decoration: none; display: inline-block; padding: 4px 0; overflow-wrap: anywhere; }
+  a:not(.btn):hover { color: #fff; }
+  .bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 28px; font-size: 0.8125rem; }
+  .legal { display: flex; gap: 20px; margin-right: auto; margin-left: 24px; }
+  .legal a { padding: 6px 0; }
+  .tag { font-family: var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.75rem; color: var(--rf-blue-bright); }
+  @media (max-width: 860px) {
+    .top { grid-template-columns: 1fr; gap: 48px; }
+  }
+  @media (max-width: 560px) {
+    .cols { grid-template-columns: 1fr 1fr; }
+    .cols > div:first-child { grid-column: 1 / -1; }
+    .cols > div:first-child ul { grid-template-columns: 1fr 1fr; column-gap: 16px; }
+    .cols > div:last-child { grid-column: 1 / -1; }
+  }
+</style>

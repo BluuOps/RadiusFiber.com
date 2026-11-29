@@ -1,0 +1,46 @@
+---
+// Thin line chart in the RadiusFiber app style. Pure SVG, no runtime JS.
+import { demoActiveCustomers as d } from "../../data/demo";
+interface Props { compact?: boolean; id?: string }
+const { compact = false, id = "lc" } = Astro.props;
+const W = 560, H = compact ? 170 : 200;
+const pad = { l: 30, r: 12, t: 14, b: 24 };
+const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
+const x = (i: number) => pad.l + (i / (d.values.length - 1)) * iw;
+const y = (v: number) => pad.t + (1 - (v - d.min) / (d.max - d.min)) * ih;
+// Monotone-ish smoothing with cubic segments.
+const pts = d.values.map((v, i) => [x(i), y(v)] as const);
+let line = `M${pts[0][0]},${pts[0][1]}`;
+for (let i = 1; i < pts.length; i++) {
+  const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
+  const cx = (x1 - x0) / 2;
+  line += ` C${x0 + cx},${y0} ${x1 - cx},${y1} ${x1},${y1}`;
+}
+const area = `${line} L${pts.at(-1)![0]},${pad.t + ih} L${pts[0][0]},${pad.t + ih} Z`;
+const ticks = [100, 110, 120, 130];
+const last = pts.at(-1)!;
+---
+<svg viewBox={`0 0 ${W} ${H}`} class="lc" aria-hidden="true" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id={`${id}-fill`} x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="var(--rf-teal)" stop-opacity="0.16" />
+      <stop offset="1" stop-color="var(--rf-teal)" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  {ticks.map((t) => (
+    <g>
+      <line x1={pad.l} x2={W - pad.r} y1={y(t)} y2={y(t)} stroke="var(--rf-border)" stroke-width="1" stroke-dasharray={t === 100 ? undefined : "3 4"} vector-effect="non-scaling-stroke" />
+      <text x={pad.l - 8} y={y(t) + 3.5} text-anchor="end" class="lc-t">{t}</text>
+    </g>
+  ))}
+  {d.labels.map((l, i) => <text x={x(i)} y={H - 6} text-anchor="middle" class="lc-t">{l}</text>)}
+  <path d={area} fill={`url(#${id}-fill)`} />
+  <path d={line} fill="none" stroke="var(--rf-teal)" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+  {pts.map(([px, py], i) => i < pts.length - 1 && <circle cx={px} cy={py} r="2.6" fill="#fff" stroke="var(--rf-teal)" stroke-width="1.5" />)}
+  <line x1={last[0]} x2={last[0]} y1={pad.t} y2={pad.t + ih} stroke="var(--rf-teal)" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="2 3" />
+  <circle cx={last[0]} cy={last[1]} r="4.5" fill="var(--rf-teal)" stroke="#fff" stroke-width="2" />
+</svg>
+<style>
+  .lc { width: 100%; height: auto; overflow: visible; }
+  .lc-t { font-family: var(--font-sans); font-size: 10px; fill: #7b8799; }
+</style>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="44 38 196 196" width="196" height="196" role="img" aria-label="RadiusFiber">
+<title>RadiusFiber</title>
+<path fill="#002870" fill-rule="evenodd" d="M52 47H142C170 47 190 72 190 104C190 130 180 150 166 162C182 178 196 196 203 208C207 216 210 222 210 228H181C168 212 150 198 132 186C114 174 98 164 87 158V218C87 222 89 226 92 228H52ZM86.5 84H128C143 84 154 96 154 112C154 130 140 143 122 144C108 144 96 145 86.5 147Z"/>
+  <path fill="#00163F" d="M126 159C150 148 178 160 200 203C178 186 152 172 126 163Z"/>
+  <g fill="none" stroke-linecap="round">
+    <g stroke-width="6.2">
+      <path stroke="#F2A900" d="M134 161C156 152 182 128 197 109"/>
+      <path stroke="#34A33A" d="M140 165C162 157 190 137 205 124"/>
+      <path stroke="#7A4B22" d="M147 169C170 162 198 146 214 136"/>
+      <path stroke="#1F4FD1" d="M154 174C178 169 205 155 223 148"/>
+      <path stroke="#BCC2CB" d="M162 179C186 177 210 170 224 166"/>
+      <path stroke="#E0141E" d="M170 185C190 186 210 183 222 182"/>
+    </g>
+    <path d="M124 162C150 172 178 188 201 206" stroke="#fff" stroke-width="3.6"/>
+    <path d="M125 164.5C151 174 177 190 199 207" stroke="#AEB6C2" stroke-width="1.4"/>
+    <g stroke-width="1.8">
+      <path stroke="#F2A900" d="M197 109L200.5 105"/><circle stroke="#F2A900" fill="#fff" cx="202.5" cy="102.5" r="3.4"/>
+      <path stroke="#34A33A" d="M205 124L209 121"/><circle stroke="#34A33A" fill="#fff" cx="211.5" cy="119" r="3.4"/>
+      <path stroke="#7A4B22" d="M214 136L218.5 133"/><circle stroke="#7A4B22" fill="#fff" cx="221.5" cy="131" r="3.4"/>
+      <path stroke="#1F4FD1" d="M223 148L227 146.5"/><circle stroke="#1F4FD1" fill="#fff" cx="230.5" cy="145" r="3.4"/>
+      <path stroke="#BCC2CB" d="M224 166L228 165"/><circle stroke="#9AA2AE" fill="#fff" cx="231.5" cy="164.5" r="3.4"/>
+      <path stroke="#E0141E" d="M222 182L227 182"/><circle stroke="#E0141E" fill="#fff" cx="230.5" cy="182" r="3.4"/>
+    </g>
+  </g>
+</svg>

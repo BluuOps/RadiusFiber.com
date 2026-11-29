@@ -1,0 +1,160 @@
+---
+// Marketing representation of the RadiusFiber NOC dashboard (demonstration data).
+// Mirrors the real workspace: sidebar (components/layout/sidebar.tsx), topbar,
+// KPI cards (components/dashboard/kpi-cards.tsx) and the app's teal primary.
+import Icon from "../Icon.astro";
+import LineChart from "./LineChart.astro";
+import Donut from "./Donut.astro";
+import { demoKpis, demoOrg, workspaceNav } from "../../data/demo";
+interface Props { active?: string }
+const { active = "Dashboard" } = Astro.props;
+---
+<div class="ws" aria-hidden="true">
+  <aside class="side">
+    <div class="side-brand">
+      <img src="/brand/radiusfiber-mark.svg" alt="" width="40" height="40" />
+      <div>
+        <p class="sb-name">RadiusFiber</p>
+        <p class="sb-tag">Operate • Connect • Scale</p>
+      </div>
+    </div>
+    <div class="org">
+      <span class="org-logo"><Icon name="hard-drive" size={14} /></span>
+      <div>
+        <p class="org-k">Active organization</p>
+        <p class="org-n">{demoOrg.name}</p>
+      </div>
+    </div>
+    <nav class="side-nav">
+      {workspaceNav.map((n) => (
+        <span class:list={["side-item", { on: n.label === active }]}><Icon name={n.icon} size={15} strokeWidth={1.9} />{n.label}</span>
+      ))}
+    </nav>
+  </aside>
+
+  <div class="main">
+    <header class="top">
+      <div>
+        <p class="top-k">OSS/BSS Workspace</p>
+        <p class="top-n">NOC Administrator</p>
+      </div>
+      <div class="top-actions">
+        <span class="ib bell"><Icon name="bell" size={14} /><i></i></span>
+        <span class="ib"><Icon name="sun" size={14} /></span>
+        <span class="ib ghost"><Icon name="log-out" size={14} /></span>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="head">
+        <div>
+          <p class="h1">NOC Dashboard</p>
+          <p class="sub">Live operational view for {demoOrg.name}.</p>
+        </div>
+        <span class="badge"><Icon name="tower-control" size={12} />tenant: {demoOrg.slug}</span>
+      </div>
+
+      <div class="kpis">
+        {demoKpis.map((k) => (
+          <div class="card kpi">
+            <div class="kpi-h">
+              <span>{k.title}</span>
+              <span class="kpi-i"><Icon name={k.icon} size={13} /></span>
+            </div>
+            <p class="kpi-v">{k.value}</p>
+            {k.delta ? (
+              <p class:list={["kpi-d", k.trend]}>▲ {k.delta} <span>vs last wk</span></p>
+            ) : (
+              <p class="kpi-d neutral">{k.description}</p>
+            )}
+          </div>
+        ))}
+      </div>
+
+      <div class="charts">
+        <div class="card chart">
+          <div class="chart-h">
+            <p class="ct">Active Customers</p>
+            <span class="sel">Last 7 days <Icon name="chevron-down" size={11} /></span>
+          </div>
+          <div class="chart-body">
+            <span class="tip">128<small>Sun</small></span>
+            <LineChart id="desk" />
+          </div>
+        </div>
+        <div class="card chart">
+          <div class="chart-h"><p class="ct">Session Status</p></div>
+          <Donut />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Sizes are in em so the whole workspace scales from the parent's font-size. */
+  .ws {
+    display: grid; grid-template-columns: 13em 1fr;
+    width: 100%;
+    background: #fff; color: var(--rf-text);
+    font-family: var(--font-sans); line-height: 1.35; overflow: hidden;
+    user-select: none;
+  }
+  p { margin: 0; }
+  .side { border-right: 1px solid #e5e9f0; padding: 1.1em 0.8em; display: flex; flex-direction: column; gap: 1.1em; }
+  .side-brand { display: flex; align-items: center; gap: 0.7em; padding-left: 0.2em; }
+  .side-brand img { width: 2.6em; height: 2.6em; }
+  .sb-name { font-size: 1.12em; font-weight: 650; letter-spacing: -0.02em; }
+  .sb-tag { font-size: 0.6em; font-weight: 500; color: var(--rf-teal); white-space: nowrap; }
+  .org { display: flex; gap: 0.7em; align-items: center; border: 1px solid #e5e9f0; background: #f8fafc; border-radius: 1em; padding: 0.7em; }
+  .org-logo { width: 2.6em; height: 2.6em; display: grid; place-items: center; border-radius: 0.7em; background: var(--rf-teal-tint); color: var(--rf-teal); flex-shrink: 0; }
+  .org-logo :global(svg) { width: 1.1em; height: 1.1em; }
+  .org > div { min-width: 0; }
+  .org-k { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.56em; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #7b8799; }
+  .org-n { font-size: 0.86em; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .side-nav { display: grid; gap: 0.15em; }
+  .side-item { display: flex; align-items: center; gap: 0.75em; padding: 0.62em 0.8em; border-radius: 0.75em; font-size: 0.86em; font-weight: 500; color: #475467; }
+  .side-item :global(svg) { width: 1.15em; height: 1.15em; flex-shrink: 0; }
+  .side-item.on { background: var(--rf-teal); color: #fff; box-shadow: 0 0.3em 0.8em -0.4em rgb(10 143 163 / 0.7); }
+
+  .main { display: flex; flex-direction: column; min-width: 0; background: #fcfdfe; }
+  .top { display: flex; justify-content: space-between; align-items: center; padding: 0.75em 1.4em; border-bottom: 1px solid #e5e9f0; background: #fff; }
+  .top-k { font-size: 0.6em; letter-spacing: 0.2em; text-transform: uppercase; color: #7b8799; }
+  .top-n { font-size: 0.84em; font-weight: 500; }
+  .top-actions { display: flex; gap: 0.5em; }
+  .ib { position: relative; width: 2.2em; height: 2.2em; border: 1px solid #e5e9f0; border-radius: 0.6em; display: grid; place-items: center; color: #475467; }
+  .ib.ghost { border-color: transparent; }
+  .ib :global(svg) { width: 1em; height: 1em; }
+  .bell i { position: absolute; top: -0.2em; right: -0.2em; width: 0.6em; height: 0.6em; border-radius: 50%; background: var(--rf-danger); border: 0.12em solid #fff; }
+
+  .content { padding: 1.2em 1.4em 1.5em; display: grid; gap: 1.1em; align-content: start; }
+  .head { display: flex; justify-content: space-between; align-items: flex-start; }
+  .h1 { font-size: 1.5em; font-weight: 650; letter-spacing: -0.02em; }
+  .sub { font-size: 0.8em; color: #6b7789; margin-top: 0.15em; }
+  .badge { display: inline-flex; align-items: center; gap: 0.4em; font-size: 0.72em; font-weight: 500; padding: 0.35em 0.8em; border: 1px solid #e5e9f0; border-radius: 99em; background: #fff; color: #475467; }
+  .badge :global(svg) { width: 1.05em; height: 1.05em; }
+
+  .card { background: #fff; border: 1px solid #e7ebf1; border-radius: 1em; box-shadow: 0 1px 2px rgb(15 23 42 / 0.03); }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75em; }
+  .kpi { padding: 0.8em 0.85em 0.85em; min-width: 0; }
+  .kpi-h { display: flex; justify-content: space-between; align-items: center; font-size: 0.78em; font-weight: 500; color: #344054; }
+  .kpi-i { width: 2.3em; height: 2.3em; display: grid; place-items: center; border-radius: 0.6em; background: var(--rf-teal-tint); color: var(--rf-teal); }
+  .kpi-i :global(svg) { width: 1.15em; height: 1.15em; }
+  .kpi-v { font-size: 1.75em; font-weight: 650; letter-spacing: -0.03em; margin-top: 0.2em; }
+  .kpi-d { font-size: 0.66em; font-weight: 600; margin-top: 0.2em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kpi-d span { font-weight: 400; color: #8a95a6; }
+  .kpi-d.good { color: var(--rf-success); }
+  .kpi-d.bad { color: var(--rf-danger); }
+  .kpi-d.neutral { font-weight: 400; color: #8a95a6; }
+
+  .charts { display: grid; grid-template-columns: 1.65fr 1fr; gap: 0.9em; }
+  .chart { padding: 1em 1.1em 0.9em; display: grid; gap: 0.6em; align-content: start; }
+  .chart-h { display: flex; justify-content: space-between; align-items: center; }
+  .ct { font-size: 0.86em; font-weight: 600; }
+  .sel { display: inline-flex; align-items: center; gap: 0.35em; font-size: 0.68em; color: #475467; border: 1px solid #e5e9f0; border-radius: 0.5em; padding: 0.35em 0.6em; }
+  .sel :global(svg) { width: 1em; height: 1em; }
+  .chart-body { position: relative; font-size: 0.8em; }
+  .tip { position: absolute; right: 0; top: -0.3em; display: grid; justify-items: center; padding: 0.25em 0.6em; border-radius: 0.45em; background: var(--rf-navy); color: #fff; font-size: 0.9em; font-weight: 650; line-height: 1.15; }
+  .tip small { font-size: 0.72em; font-weight: 400; opacity: 0.75; }
+  .chart :global(.donut) { font-size: 0.72em; }
+</style>
