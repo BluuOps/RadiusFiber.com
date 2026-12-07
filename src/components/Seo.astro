@@ -21,6 +21,7 @@ const org = {
   url: SITE.url,
   logo: `${SITE.url}/brand/radiusfiber-logo.png`,
   ...(SITE.salesEmail ? { email: SITE.salesEmail } : {}),
+  sameAs: SITE.social.map((s) => s.url),
 };
 const website = {
   "@context": "https://schema.org",

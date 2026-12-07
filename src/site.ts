@@ -12,6 +12,11 @@ export const SITE = {
   // Show "Sign in" links only once the app is publicly reachable over HTTPS.
   showAppSignIn: false,
   ogImage: "/social/radiusfiber-og.png",
+  // Official social profiles (owner, 2026-12-07): footer links and schema.org sameAs.
+  social: [
+    { name: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/company/radiusfiber" },
+    { name: "Instagram", icon: "instagram", url: "https://www.instagram.com/radiusfiber" },
+  ],
   // Privacy notice and terms stay marked as drafts (banner, noindex, out of the sitemap)
   // until the owner supplies the missing facts and approves the text.
   policiesApproved: false,

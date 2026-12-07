@@ -1,6 +1,7 @@
 ---
 import { modules } from "../data/modules";
 import { SITE } from "../site";
+import SocialIcon from "./SocialIcon.astro";
 const year = new Date().getFullYear();
 ---
 <footer class="footer">
@@ -12,6 +13,15 @@ const year = new Date().getFullYear();
         </a>
         <p>OSS/BSS for modern internet service providers. Operate, connect and scale from one workspace.</p>
         <a class="btn btn-on-dark btn-sm" href="/contact">Book a Demo</a>
+        <ul class="social" role="list" aria-label="RadiusFiber on social media">
+          {SITE.social.map((s) => (
+            <li>
+              <a href={s.url} target="_blank" rel="noopener noreferrer me" aria-label={`RadiusFiber on ${s.name} (opens in a new tab)`}>
+                <SocialIcon name={s.icon} />
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
 
       <nav class="cols" aria-label="Footer">
@@ -62,6 +72,17 @@ const year = new Date().getFullYear();
   ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
   a:not(.btn) { color: var(--rf-text-on-dark-muted); text-decoration: none; display: inline-block; padding: 4px 0; overflow-wrap: anywhere; }
   a:not(.btn):hover { color: #fff; }
+  /* 44×44 tap targets, 8px apart (touch-target guidance). */
+  .social { display: flex; gap: 8px; margin-top: 4px; }
+  .social a:not(.btn) {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; padding: 0; border-radius: 10px;
+    border: 1px solid rgb(255 255 255 / 0.14); color: var(--rf-text-on-dark-muted);
+    transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease;
+  }
+  .social a:not(.btn):hover { color: #fff; border-color: rgb(255 255 255 / 0.4); background: rgb(255 255 255 / 0.06); }
+  .social a:focus-visible { outline: 2px solid var(--rf-blue-bright); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .social a { transition: none; } }
   .bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 28px; font-size: 0.8125rem; }
   .legal { display: flex; gap: 20px; margin-right: auto; margin-left: 24px; }
   .legal a { padding: 6px 0; }
